@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf1f3;color:#183344;font:16px/1.7 'Microsoft YaHei UI',sans-serif}main{width:min(90%,980px);margin:4.2vh auto 30px}header{padding:33px 40px;background:#123343;border-radius:21px;color:white;position:relative;overflow:hidden}header svg{position:absolute;right:0;top:0;height:100%;width:39%}h1{font-size:30px;line-height:1.38;margin:10px 0;letter-spacing:1px}p{margin:0;color:#566e7d}header p{color:#b9d1db;font-size:15px}header small{letter-spacing:2px;color:#79e5c8;font-weight:bold}
+section{display:flex;gap:24px;align-items:center;margin:22px 0 28px;padding:20px 24px;border-radius:15px;background:white;box-shadow:0 5px 10px #0b385604}section div{flex:1;font-size:14px;color:#536a77}section b{display:block;font-size:17px;color:#1a3846;margin-bottom:4px}i{font-style:normal;color:#06806b;font-weight:bold;margin-right:7px}h2{font-size:20px;margin:14px 0;display:flex;align-items:center;gap:12px}h2 span{font-weight:400;font-size:13px;color:#667f8b}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
+li,article{padding:21px 23px;background:white;border-radius:15px;border:1px solid #dfe7e9}li div,article div{display:flex;align-items:center;justify-content:space-between}li div:first-child{margin-bottom:12px}
+a,h3{font-size:19px;font-weight:700;color:#173544;text-decoration:none;margin:0}a:hover{color:#007b6a}em{font-size:18px;font-weight:bold;font-style:normal;color:#bc592e}li p,article p{font-size:14px}li p{margin:10px 0 20px}li span{background:#f2f6f7;padding:4px 9px;border-radius:6px;margin-right:6px}.boss-name{font-size:15px}.company-location{color:#65818d;font-size:14px}footer{margin-top:18px;color:#627b87;font-size:14px}button{padding:10px 24px;border:0;border-radius:8px;background:#087966;font:inherit;color:white;cursor:pointer}article{padding:34px}article h1{margin-top:0}article p{font-size:17px;margin:15px 0}article button{margin-top:20px}#state{color:#13705c}
+</style>
+<body data-mock><main><header><small>逐岗   /   离线体验</small><h1>先试一次模拟投递</h1><p>这里的岗位均为虚构，不会联系真实招聘者。</p>
+<svg viewBox="0 0 310 190" fill="none"><circle cx="182" cy="107" r="132" fill="#1b4651"/><circle cx="182" cy="107" r="100" fill="#215864"/><path d="M2 170C83 190 124 105 84 109C41 116 98 166 153 100" stroke="#7fdbce" stroke-width="2" stroke-dasharray="6 5"/><path d="M105 86L254 30 201 158 174 105Z" fill="#8debcf"/><path d="M174 105L254 30 159 100 158 141 187 128Z" fill="#3dbda0"/><path d="M174 105L158 141 186 126Z" fill="#218d80"/><path d="M105 86L254 30 159 100Z" fill="#ddfff5"/><path d="M80 34V56M69 45H91M260 119V133M253 126H267" stroke="#fff" stroke-width="3"/></svg></header>
+<section><div><b><i>01</i>读取岗位</b>点击左侧「读取当前页」</div><div><b><i>02</i>筛选并勾选</b>修改条件，查看职位详情</div><div><b><i>03</i>预览并确认</b>点击「演示沟通」查看结果</div></section>
+<div id="content"><h2>模拟岗位 <span>4 个示例 · 默认过滤含「外包」的岗位</span></h2><ul id="jobs"></ul></div>
+<footer>准备好后，在左侧输入职位并点击「打开 BOSS」。演示数据与真实记录分开保存。</footer>
+</main>
+<script>
+const rows=[
+['数据分析师','云岫科技','上海 · 浦东新区','15-22K',['SQL','Python','数据分析']],
+['产品开发实习生','海岸数字','杭州 · 余杭区','200-350元/天',['Excel','用户增长','活动策划']],
+['商业分析师','青屿智研','深圳 · 南山区','18-28K',['SQL','Excel','商业分析']],
+['测试工程师','新桥外包服务','上海 · 徐汇区','10-15K',['功能测试','自动化']]
+];
+rows.forEach(([title,company,city,pay,tags],i)=>{
+const li=document.createElement('li');li.className='job-card-box';
+li.innerHTML='<div><a class="job-name" href="https://www.zhipin.com/job_detail/demo'+i+'.html">'+title+'</a><em class="job-salary">'+pay+'</em></div><p>'+tags.map(k=>'<span>'+k+'</span>').join('')+'</p><div><b class="boss-name">'+company+'</b><small class="company-location">'+city+'</small></div>';
+if(i===1)li.querySelector('a').append(li.querySelector('.job-salary'));
+li.querySelector('a').onclick=e=>{e.preventDefault();show('/job_detail/demo'+i+'.html');};document.querySelector('#jobs').append(li);
+});
+function show(path){
+const match=path.match(/^\/job_detail\/demo([0-3])\.html$/);if(!match)return;
+const [title,company,city,pay,tags]=rows[+match[1]];
+document.body.dataset.path=path;
+document.querySelector('#content').innerHTML='<article data-detail><div><h1>'+title+'</h1><em class="salary">'+pay+'</em></div><b class="company-name">'+company+'</b><p class="text-city">'+city+'</p><p class="job-sec-text">'+tags.join(' · ')+'</p><button id="send">立即沟通</button><p id="state">模拟按钮，仅用于演示功能。</p><a href="#" id="return">返回示例列表</a></article>';
+document.querySelector('#return').onclick=e=>{e.preventDefault();location.reload();};
+document.querySelector('#send').onclick=e=>{e.target.innerText='继续沟通';document.querySelector('#state').innerText='模拟沟通成功，未发送真实消息。';};
+}
+/*DETAIL*/
+</script></body></html>

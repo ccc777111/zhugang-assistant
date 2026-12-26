@@ -1,0 +1,5 @@
+﻿浏览器侧栏的完整源码就是「浏览器侧栏」文件夹，可直接加载。
+桌面版需要 Windows x64 和 .NET Framework 4.8。由 NuGet 下载 Microsoft.Web.WebView2 1.0.2903.40 的官方开发包，解压到独立目录，在本目录下运行 PowerShell 命令
+.\build.ps1 -Sdk "开发包解压目录的绝对路径" -Destination "新的输出目录的绝对路径"
+构建脚本会检查 WebView2 运行库的微软数字签名并复制依赖和声明。运行 Zhugang.exe 即可启动。
+查看离线测试可运行 Zhugang.exe --self-test "一个全新的测试目录" ，会写入虚构 records.json、out.csv、测试截图及结果。请勿选择现有数据目录。
