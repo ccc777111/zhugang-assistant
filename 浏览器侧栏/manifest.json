@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "逐岗 · 求职侧栏",
+  "description": "在 BOSS 直聘职位页手动读取职位，筛选后确认发起沟通。本地保存记录。",
+  "version": "1.1.0",
+  "permissions": ["sidePanel","storage","scripting"],
+  "host_permissions": ["https://www.zhipin.com/*"],
+  "action": {"default_title": "打开逐岗"},
+  "background": {"service_worker":"worker.js"},
+  "side_panel": {"default_path":"panel.html"}
+}
